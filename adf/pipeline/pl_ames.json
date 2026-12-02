@@ -1,0 +1,75 @@
+{
+  "name": "pl_ames",
+  "properties": {
+    "activities": [
+      {
+        "name": "extraer_mongo",
+        "type": "ExecutePipeline",
+        "dependsOn": [],
+        "policy": {
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "pl_extraer_mongo",
+            "type": "PipelineReference"
+          },
+          "waitOnCompletion": true,
+          "parameters": {}
+        }
+      },
+      {
+        "name": "transformar_ames",
+        "type": "ExecuteDataFlow",
+        "dependsOn": [
+          {
+            "activity": "extraer_mongo",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "dataflow": {
+            "referenceName": "df_ames",
+            "type": "DataFlowReference",
+            "parameters": {},
+            "datasetParameters": {
+              "srcPropiedades": {},
+              "srcAmes": {},
+              "srcSale": {},
+              "srcFloor": {},
+              "srcTypeQ": {},
+              "srcZoning": {},
+              "srcGarage": {},
+              "srcPool": {},
+              "srcBsmt": {},
+              "srcMisc": {},
+              "sinkSalida": {}
+            }
+          },
+          "staging": {},
+          "compute": {
+            "coreCount": 8,
+            "computeType": "General"
+          },
+          "traceLevel": "Fine"
+        }
+      }
+    ],
+    "policy": {
+      "elapsedTimeMetric": {}
+    },
+    "annotations": [],
+    "lastPublishTime": "2026-12-02T03:21:11Z"
+  }
+}
