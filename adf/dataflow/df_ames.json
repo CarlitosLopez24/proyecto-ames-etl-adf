@@ -1,0 +1,551 @@
+{
+  "name": "df_ames",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "dataset": {
+            "referenceName": "ds_propiedades",
+            "type": "DatasetReference"
+          },
+          "name": "srcPropiedades"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_amesdbtemp",
+            "type": "DatasetReference"
+          },
+          "name": "srcAmes"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_sale",
+            "type": "DatasetReference"
+          },
+          "name": "srcSale"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_floor",
+            "type": "DatasetReference"
+          },
+          "name": "srcFloor"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_typequality",
+            "type": "DatasetReference"
+          },
+          "name": "srcTypeQ"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_mszoning",
+            "type": "DatasetReference"
+          },
+          "name": "srcZoning"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_bronze_garage",
+            "type": "DatasetReference"
+          },
+          "name": "srcGarage"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_bronze_pool",
+            "type": "DatasetReference"
+          },
+          "name": "srcPool"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_bronze_bsmt",
+            "type": "DatasetReference"
+          },
+          "name": "srcBsmt"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_bronze_misc",
+            "type": "DatasetReference"
+          },
+          "name": "srcMisc"
+        }
+      ],
+      "sinks": [
+        {
+          "dataset": {
+            "referenceName": "ds_salida",
+            "type": "DatasetReference"
+          },
+          "name": "sinkSalida"
+        }
+      ],
+      "transformations": [
+        {
+          "name": "dProp"
+        },
+        {
+          "name": "dAmes"
+        },
+        {
+          "name": "dSale"
+        },
+        {
+          "name": "dGarage"
+        },
+        {
+          "name": "dPool"
+        },
+        {
+          "name": "dBsmt"
+        },
+        {
+          "name": "dMisc"
+        },
+        {
+          "name": "aggFloor"
+        },
+        {
+          "name": "tqExterQual"
+        },
+        {
+          "name": "tqExterCond"
+        },
+        {
+          "name": "tqHeatingQC"
+        },
+        {
+          "name": "tqKitchenQual"
+        },
+        {
+          "name": "zonSel"
+        },
+        {
+          "name": "lkExterQual"
+        },
+        {
+          "name": "lkExterCond"
+        },
+        {
+          "name": "lkHeatingQC"
+        },
+        {
+          "name": "lkKitchenQual"
+        },
+        {
+          "name": "lkZoning"
+        },
+        {
+          "name": "jAmes"
+        },
+        {
+          "name": "jSale"
+        },
+        {
+          "name": "jFloor"
+        },
+        {
+          "name": "jGarage"
+        },
+        {
+          "name": "jPool"
+        },
+        {
+          "name": "jBsmt"
+        },
+        {
+          "name": "jMisc"
+        },
+        {
+          "name": "dcTransform"
+        },
+        {
+          "name": "selFinal"
+        }
+      ],
+      "scriptLines": [
+        "source(output(",
+        "          PID as long,",
+        "          {Lot Frontage} as short,",
+        "          {Lot Area} as integer,",
+        "          Street as string,",
+        "          Alley as string,",
+        "          {Lot Shape} as string,",
+        "          {Land Contour} as string,",
+        "          Utilities as string,",
+        "          {Lot Config} as string,",
+        "          {Land Slope} as string,",
+        "          Neighborhood as string,",
+        "          {Condition 1} as string,",
+        "          {Condition 2} as string,",
+        "          {Bldg Type} as string,",
+        "          {House Style} as string,",
+        "          {Overall Qual} as short,",
+        "          {Overall Cond} as short,",
+        "          {Year Built} as short,",
+        "          {Year Remod/Add} as short",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     ignoreNoFilesFound: false) ~> srcPropiedades",
+        "source(output(",
+        "          {Exter Cond} as long,",
+        "          {Exter Qual} as long,",
+        "          {Heating QC} as long,",
+        "          {Kitchen Qual} as long,",
+        "          {MS Zoning} as long,",
+        "          pid as long,",
+        "          {Roof Style} as string,",
+        "          {Roof Matl} as string,",
+        "          {Exterior 1st} as string,",
+        "          {Exterior 2nd} as string,",
+        "          {Mas Vnr Type} as string,",
+        "          {Mas Vnr Area} as long,",
+        "          foundation as string,",
+        "          heating as string,",
+        "          {Central Air} as boolean,",
+        "          electrical as string,",
+        "          {1st Flr SF} as long,",
+        "          {2nd Flr SF} as long,",
+        "          {Low Qual Fin SF} as long,",
+        "          {Kitchen AbvGr} as long,",
+        "          {TotRms AbvGrd} as long,",
+        "          functional as string,",
+        "          fireplaces as long,",
+        "          {Fireplace Qu} as string,",
+        "          {Paved Drive} as string,",
+        "          {Wood Deck SF} as long,",
+        "          {Open Porch SF} as long,",
+        "          {Enclosed Porch} as long,",
+        "          {3Ssn Porch} as long,",
+        "          {Screen Porch} as long,",
+        "          fence as string,",
+        "          {MS SubClass} as long",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> srcAmes",
+        "source(output(",
+        "          pid as long,",
+        "          {Sale Date} as timestamp,",
+        "          {Sale Type} as string,",
+        "          {Sale Condition} as string,",
+        "          saleprice as long",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> srcSale",
+        "source(output(",
+        "          pid as long,",
+        "          Floor as long,",
+        "          bedrooms as long,",
+        "          {Full Bath} as long,",
+        "          {Half Bath} as long",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> srcFloor",
+        "source(output(",
+        "          id as long,",
+        "          code as string,",
+        "          description as string",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> srcTypeQ",
+        "source(output(",
+        "          id as long,",
+        "          description as string,",
+        "          code as string",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> srcZoning",
+        "source(output(",
+        "          PID as long,",
+        "          {Garage Type} as string,",
+        "          {Garage Yr Blt} as short,",
+        "          {Garage Finish} as string,",
+        "          {Garage Cars} as short,",
+        "          {Garage Area} as short,",
+        "          {Garage Qual} as string,",
+        "          {Garage Cond} as string",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     ignoreNoFilesFound: false) ~> srcGarage",
+        "source(output(",
+        "          {$oid} as string,",
+        "          PID as long,",
+        "          {Pool Area} as short,",
+        "          {Pool QC} as string",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     ignoreNoFilesFound: false) ~> srcPool",
+        "source(output(",
+        "          PID as long,",
+        "          {Bsmt Qual} as string,",
+        "          {Bsmt Cond} as string,",
+        "          {Bsmt Exposure} as string,",
+        "          {BsmtFin Type 1} as string,",
+        "          {BsmtFin SF 1} as integer,",
+        "          {BsmtFin Type 2} as string,",
+        "          {BsmtFin SF 2} as integer,",
+        "          {Bsmt Unf SF} as integer,",
+        "          {Total Bsmt SF} as integer,",
+        "          {Bsmt Full Bath} as integer,",
+        "          {Bsmt Half Bath} as integer",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     ignoreNoFilesFound: false) ~> srcBsmt",
+        "source(output(",
+        "          {$oid} as string,",
+        "          PID as long,",
+        "          {Misc Feature} as string,",
+        "          {Misc Val} as short",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     ignoreNoFilesFound: false) ~> srcMisc",
+        "srcPropiedades derive(k_prop = PID) ~> dProp",
+        "srcAmes derive(k_ames = pid) ~> dAmes",
+        "srcSale derive(k_sale = pid) ~> dSale",
+        "srcGarage derive(k_gar = PID) ~> dGarage",
+        "srcPool derive(k_pool = PID) ~> dPool",
+        "srcBsmt derive(k_bsmt = PID) ~> dBsmt",
+        "srcMisc derive(k_misc = PID) ~> dMisc",
+        "srcFloor aggregate(groupBy(k_floor = pid),",
+        "     FullBath = sum({Full Bath}),",
+        "          HalfBath = sum({Half Bath}),",
+        "          Bedroom = sum(bedrooms)) ~> aggFloor",
+        "srcTypeQ select(mapColumn(",
+        "          eq_id = id,",
+        "          eq_code = code",
+        "     ),",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> tqExterQual",
+        "srcTypeQ select(mapColumn(",
+        "          ec_id = id,",
+        "          ec_code = code",
+        "     ),",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> tqExterCond",
+        "srcTypeQ select(mapColumn(",
+        "          hq_id = id,",
+        "          hq_code = code",
+        "     ),",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> tqHeatingQC",
+        "srcTypeQ select(mapColumn(",
+        "          kq_id = id,",
+        "          kq_code = code",
+        "     ),",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> tqKitchenQual",
+        "srcZoning select(mapColumn(",
+        "          z_id = id,",
+        "          z_code = code",
+        "     ),",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> zonSel",
+        "dAmes, tqExterQual lookup({Exter Qual} == eq_id,",
+        "     multiple: false,",
+        "     pickup: 'any',",
+        "     broadcast: 'auto')~> lkExterQual",
+        "lkExterQual, tqExterCond lookup({Exter Cond} == ec_id,",
+        "     multiple: false,",
+        "     pickup: 'any',",
+        "     broadcast: 'auto')~> lkExterCond",
+        "lkExterCond, tqHeatingQC lookup({Heating QC} == hq_id,",
+        "     multiple: false,",
+        "     pickup: 'any',",
+        "     broadcast: 'auto')~> lkHeatingQC",
+        "lkHeatingQC, tqKitchenQual lookup({Kitchen Qual} == kq_id,",
+        "     multiple: false,",
+        "     pickup: 'any',",
+        "     broadcast: 'auto')~> lkKitchenQual",
+        "lkKitchenQual, zonSel lookup({MS Zoning} == z_id,",
+        "     multiple: false,",
+        "     pickup: 'any',",
+        "     broadcast: 'auto')~> lkZoning",
+        "dProp, lkZoning join(k_prop == k_ames,",
+        "     joinType:'left',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'auto')~> jAmes",
+        "jAmes, dSale join(k_prop == k_sale,",
+        "     joinType:'left',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'auto')~> jSale",
+        "jSale, aggFloor join(k_prop == k_floor,",
+        "     joinType:'left',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'auto')~> jFloor",
+        "jFloor, dGarage join(k_prop == k_gar,",
+        "     joinType:'left',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'auto')~> jGarage",
+        "jGarage, dPool join(k_prop == k_pool,",
+        "     joinType:'left',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'auto')~> jPool",
+        "jPool, dBsmt join(k_prop == k_bsmt,",
+        "     joinType:'left',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'auto')~> jBsmt",
+        "jBsmt, dMisc join(k_prop == k_misc,",
+        "     joinType:'left',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'auto')~> jMisc",
+        "jMisc derive({Gr Liv Area} = {1st Flr SF} + {2nd Flr SF} + {Low Qual Fin SF},",
+        "          {Mo Sold} = month({Sale Date}),",
+        "          {Yr Sold} = year({Sale Date}),",
+        "          {Year Remod/Add} = iifNull({Year Remod/Add}, {Year Built}),",
+        "          {Central Air} = iif({Central Air}, 'Y', 'N'),",
+        "          {Lot Frontage} = iifNull({Lot Frontage}, toShort(0)),",
+        "          {Mas Vnr Area} = iifNull({Mas Vnr Area}, toLong(0)),",
+        "          {Mas Vnr Type} = iif(isNull({Mas Vnr Type}) || {Mas Vnr Type} == '', 'NA', {Mas Vnr Type}),",
+        "          electrical = iif(isNull(electrical) || electrical == '', 'NA', electrical),",
+        "          {Garage Type} = iif(isNull({Garage Type}) || {Garage Type} == '', 'NA', {Garage Type}),",
+        "          {Garage Finish} = iif(isNull({Garage Finish}) || {Garage Finish} == '', 'NA', {Garage Finish}),",
+        "          {Garage Qual} = iif(isNull({Garage Qual}) || {Garage Qual} == '', 'NA', {Garage Qual}),",
+        "          {Garage Cond} = iif(isNull({Garage Cond}) || {Garage Cond} == '', 'NA', {Garage Cond}),",
+        "          {Garage Yr Blt} = iifNull({Garage Yr Blt}, 0),",
+        "          {Garage Cars} = iifNull({Garage Cars}, 0),",
+        "          {Garage Area} = iifNull({Garage Area}, 0),",
+        "          {Pool QC} = iif(isNull({Pool QC}) || {Pool QC} == '', 'NA', {Pool QC}),",
+        "          {Pool Area} = iifNull({Pool Area}, 0),",
+        "          {Bsmt Qual} = iif(isNull({Bsmt Qual}) || {Bsmt Qual} == '', 'NA', {Bsmt Qual}),",
+        "          {Bsmt Cond} = iif(isNull({Bsmt Cond}) || {Bsmt Cond} == '', 'NA', {Bsmt Cond}),",
+        "          {Bsmt Exposure} = iif(isNull({Bsmt Exposure}) || {Bsmt Exposure} == '', 'NA', {Bsmt Exposure}),",
+        "          {BsmtFin Type 1} = iif(isNull({BsmtFin Type 1}) || {BsmtFin Type 1} == '', 'NA', {BsmtFin Type 1}),",
+        "          {BsmtFin Type 2} = iif(isNull({BsmtFin Type 2}) || {BsmtFin Type 2} == '', 'NA', {BsmtFin Type 2}),",
+        "          {BsmtFin SF 1} = iifNull({BsmtFin SF 1}, 0),",
+        "          {BsmtFin SF 2} = iifNull({BsmtFin SF 2}, 0),",
+        "          {Bsmt Unf SF} = iifNull({Bsmt Unf SF}, 0),",
+        "          {Total Bsmt SF} = iifNull({Total Bsmt SF}, 0),",
+        "          {Bsmt Full Bath} = iifNull({Bsmt Full Bath}, 0),",
+        "          {Bsmt Half Bath} = iifNull({Bsmt Half Bath}, 0),",
+        "          {Misc Feature} = iif(isNull({Misc Feature}) || {Misc Feature} == '', 'NA', {Misc Feature}),",
+        "          {Misc Val} = iifNull({Misc Val}, 0),",
+        "          FullBath = iifNull(FullBath, toLong(0)),",
+        "          HalfBath = iifNull(HalfBath, toLong(0)),",
+        "          Bedroom = iifNull(Bedroom, toLong(0)),",
+        "          Neighborhood = case(Neighborhood == \"Bloomington Heights\", 'Blmngtn', Neighborhood == \"Bluestem\", 'Blueste', Neighborhood == \"Briardale\", 'BrDale', Neighborhood == \"Brookside\", 'BrkSide', Neighborhood == \"Clear Creek\", 'ClearCr', Neighborhood == \"College Creek\", 'CollgCr', Neighborhood == \"Crawford\", 'Crawfor', Neighborhood == \"Edwards\", 'Edwards', Neighborhood == \"Gilbert\", 'Gilbert', Neighborhood == \"Iowa DOT and Rail Road\", 'IDOTRR', Neighborhood == \"Meadow Village\", 'MeadowV', Neighborhood == \"Mitchell\", 'Mitchel', Neighborhood == \"North Ames\", 'NAmes', Neighborhood == \"Northridge\", 'NoRidge', Neighborhood == \"Northpark Villa\", 'NPkVill', Neighborhood == \"Northridge Heights\", 'NridgHt', Neighborhood == \"Northwest Ames\", 'NWAmes', Neighborhood == \"Old Town\", 'OldTown', Neighborhood == \"South & West of Iowa State University\", 'SWISU', Neighborhood == \"Sawyer\", 'Sawyer', Neighborhood == \"Sawyer West\", 'SawyerW', Neighborhood == \"Somerset\", 'Somerst', Neighborhood == \"Stone Brook\", 'StoneBr', Neighborhood == \"Timberland\", 'Timber', Neighborhood == \"Veenker\", 'Veenker', Neighborhood),",
+        "          {Condition 1} = case({Condition 1} == \"Adjacent to arterial street\", 'Artery', {Condition 1} == \"Adjacent to feeder street\", 'Feedr', {Condition 1} == \"Normal\", 'Norm', {Condition 1} == \"Within 200' of North-South Railroad\", 'RRNn', {Condition 1} == \"Adjacent to North-South Railroad\", 'RRAn', {Condition 1} == \"Near positive off-site feature--park, greenbelt, etc.\", 'PosN', {Condition 1} == \"Near positive off-site feature--park greenbelt etc.\", 'PosN', {Condition 1} == \"Adjacent to postive off-site feature\", 'PosA', {Condition 1} == \"Adjacent to positive off-site feature\", 'PosA', {Condition 1} == \"Within 200' of East-West Railroad\", 'RRNe', {Condition 1} == \"Adjacent to East-West Railroad\", 'RRAe', {Condition 1}),",
+        "          {Condition 2} = case({Condition 2} == \"Adjacent to arterial street\", 'Artery', {Condition 2} == \"Adjacent to feeder street\", 'Feedr', {Condition 2} == \"Normal\", 'Norm', {Condition 2} == \"Within 200' of North-South Railroad\", 'RRNn', {Condition 2} == \"Adjacent to North-South Railroad\", 'RRAn', {Condition 2} == \"Near positive off-site feature--park, greenbelt, etc.\", 'PosN', {Condition 2} == \"Near positive off-site feature--park greenbelt etc.\", 'PosN', {Condition 2} == \"Adjacent to postive off-site feature\", 'PosA', {Condition 2} == \"Adjacent to positive off-site feature\", 'PosA', {Condition 2} == \"Within 200' of East-West Railroad\", 'RRNe', {Condition 2} == \"Adjacent to East-West Railroad\", 'RRAe', {Condition 2}),",
+        "          {Lot Shape} = case({Lot Shape} == \"Regular\", 'Reg', {Lot Shape} == \"Slightly irregular\", 'IR1', {Lot Shape} == \"Moderately Irregular\", 'IR2', {Lot Shape} == \"Irregular\", 'IR3', {Lot Shape})) ~> dcTransform",
+        "dcTransform select(mapColumn(",
+        "          PID = k_prop,",
+        "          {MS SubClass},",
+        "          {MS Zoning} = z_code,",
+        "          {Lot Frontage},",
+        "          {Lot Area},",
+        "          Street,",
+        "          Alley,",
+        "          {Lot Shape},",
+        "          {Land Contour},",
+        "          Utilities,",
+        "          {Lot Config},",
+        "          {Land Slope},",
+        "          Neighborhood,",
+        "          {Condition 1},",
+        "          {Condition 2},",
+        "          {Bldg Type},",
+        "          {House Style},",
+        "          {Overall Qual},",
+        "          {Overall Cond},",
+        "          {Year Built},",
+        "          {Year Remod/Add},",
+        "          {Roof Style},",
+        "          {Roof Matl},",
+        "          {Exterior 1st},",
+        "          {Exterior 2nd},",
+        "          {Mas Vnr Type},",
+        "          {Mas Vnr Area},",
+        "          {Exter Qual} = eq_code,",
+        "          {Exter Cond} = ec_code,",
+        "          Foundation = foundation,",
+        "          {Bsmt Qual},",
+        "          {Bsmt Cond},",
+        "          {Bsmt Exposure},",
+        "          {BsmtFin Type 1},",
+        "          {BsmtFin SF 1},",
+        "          {BsmtFin Type 2},",
+        "          {BsmtFin SF 2},",
+        "          {Bsmt Unf SF},",
+        "          {Total Bsmt SF},",
+        "          Heating = heating,",
+        "          {Heating QC} = hq_code,",
+        "          {Central Air},",
+        "          Electrical = electrical,",
+        "          {1st Flr SF},",
+        "          {2nd Flr SF},",
+        "          {Low Qual Fin SF},",
+        "          {Gr Liv Area},",
+        "          {Bsmt Full Bath},",
+        "          {Bsmt Half Bath},",
+        "          {Full Bath} = FullBath,",
+        "          {Half Bath} = HalfBath,",
+        "          {Bedroom AbvGr} = Bedroom,",
+        "          {Kitchen AbvGr},",
+        "          {Kitchen Qual} = kq_code,",
+        "          {TotRms AbvGrd},",
+        "          Functional = functional,",
+        "          Fireplaces = fireplaces,",
+        "          {Fireplace Qu},",
+        "          {Garage Type},",
+        "          {Garage Yr Blt},",
+        "          {Garage Finish},",
+        "          {Garage Cars},",
+        "          {Garage Area},",
+        "          {Garage Qual},",
+        "          {Garage Cond},",
+        "          {Paved Drive},",
+        "          {Wood Deck SF},",
+        "          {Open Porch SF},",
+        "          {Enclosed Porch},",
+        "          {3Ssn Porch},",
+        "          {Screen Porch},",
+        "          {Pool Area},",
+        "          {Pool QC},",
+        "          Fence = fence,",
+        "          {Misc Feature},",
+        "          {Misc Val},",
+        "          {Mo Sold},",
+        "          {Yr Sold},",
+        "          {Sale Type},",
+        "          {Sale Condition},",
+        "          SalePrice = saleprice",
+        "     ),",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> selFinal",
+        "selFinal sink(allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     partitionFileNames:['salida.csv'],",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true,",
+        "     partitionBy('hash', 1),",
+        "     preCommands: [],",
+        "     postCommands: []) ~> sinkSalida"
+      ]
+    }
+  }
+}
