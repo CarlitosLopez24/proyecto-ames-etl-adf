@@ -1,0 +1,11 @@
+{
+  "name": "NeonConn",
+  "properties": {
+    "annotations": [],
+    "type": "AzurePostgreSql",
+    "version": "1.0",
+    "typeProperties": {
+      "connectionString": "<definido en Azure, no se versiona>"
+    }
+  }
+}

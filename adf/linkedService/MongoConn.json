@@ -1,0 +1,12 @@
+{
+  "name": "MongoConn",
+  "properties": {
+    "annotations": [],
+    "type": "MongoDbAtlas",
+    "typeProperties": {
+      "connectionString": "<definido en Azure, no se versiona>",
+      "database": "<definido en Azure, no se versiona>",
+      "driverVersion": "v2"
+    }
+  }
+}

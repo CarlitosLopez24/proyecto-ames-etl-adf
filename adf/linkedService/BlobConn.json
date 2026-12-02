@@ -1,0 +1,10 @@
+{
+  "name": "BlobConn",
+  "properties": {
+    "annotations": [],
+    "type": "AzureBlobStorage",
+    "typeProperties": {
+      "connectionString": "<definido en Azure, no se versiona>"
+    }
+  }
+}
