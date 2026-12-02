@@ -6,6 +6,8 @@ Proyecto final de Ingeniería de Datos I, Maestría en Ciencia de Datos, Univers
 
 El proceso integra en Azure Data Factory las tres fuentes del conjunto de viviendas de Ames (un CSV, una base PostgreSQL en Neon y una base MongoDB Atlas) y genera `salida.csv`: 2930 propiedades y 81 columnas, con el formato del ejemplo de salida del curso.
 
+**Reporte del proyecto:** [`reporte/Reporte_Proyecto_Ames_E8.pdf`](reporte/Reporte_Proyecto_Ames_E8.pdf)
+
 ## Arquitectura
 
 ```
@@ -31,6 +33,7 @@ AmesProperty.csv en raw/ ──────────────────�
 | `notebook/` | `revision_salida.ipynb` (notebook de revisión, ya ejecutado) y `verificar_contra_fuentes.py` |
 | `datos/` | `salida.csv` generado por ADF y el ejemplo de salida del curso |
 | `evidencia/` | Capturas del Data Flow, del pipeline y de las ejecuciones |
+| `reporte/` | Reporte del proyecto en PDF |
 
 ## Transformaciones
 
