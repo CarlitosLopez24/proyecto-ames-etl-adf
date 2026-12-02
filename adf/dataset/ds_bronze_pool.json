@@ -1,0 +1,24 @@
+{
+  "name": "ds_bronze_pool",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "BlobConn",
+      "type": "LinkedServiceReference"
+    },
+    "annotations": [],
+    "type": "DelimitedText",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobStorageLocation",
+        "fileName": "pool.csv",
+        "folderPath": "bronze/mongo",
+        "container": "ames"
+      },
+      "columnDelimiter": ",",
+      "escapeChar": "\\",
+      "firstRowAsHeader": true,
+      "quoteChar": "\""
+    },
+    "schema": []
+  }
+}

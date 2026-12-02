@@ -1,0 +1,35 @@
+{
+  "name": "ds_typequality",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "NeonConn",
+      "type": "LinkedServiceReference"
+    },
+    "annotations": [],
+    "type": "AzurePostgreSqlTable",
+    "schema": [
+      {
+        "name": "id",
+        "type": "bigint",
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "code",
+        "type": "character varying",
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "description",
+        "type": "character varying",
+        "precision": 0,
+        "scale": 0
+      }
+    ],
+    "typeProperties": {
+      "schema": "public",
+      "table": "typequality"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "ds_sale",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "NeonConn",
+      "type": "LinkedServiceReference"
+    },
+    "annotations": [],
+    "type": "AzurePostgreSqlTable",
+    "schema": [
+      {
+        "name": "pid",
+        "type": "bigint",
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "Sale Date",
+        "type": "timestamp without time zone",
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "Sale Type",
+        "type": "character varying",
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "Sale Condition",
+        "type": "character varying",
+        "precision": 0,
+        "scale": 0
+      },
+      {
+        "name": "saleprice",
+        "type": "bigint",
+        "precision": 0,
+        "scale": 0
+      }
+    ],
+    "typeProperties": {
+      "schema": "public",
+      "table": "saleproperty"
+    }
+  }
+}

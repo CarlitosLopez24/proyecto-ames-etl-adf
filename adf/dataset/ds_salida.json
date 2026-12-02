@@ -1,0 +1,23 @@
+{
+  "name": "ds_salida",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "BlobConn",
+      "type": "LinkedServiceReference"
+    },
+    "annotations": [],
+    "type": "DelimitedText",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobStorageLocation",
+        "folderPath": "gold",
+        "container": "ames"
+      },
+      "columnDelimiter": ";",
+      "escapeChar": "\\",
+      "firstRowAsHeader": true,
+      "quoteChar": "\""
+    },
+    "schema": []
+  }
+}

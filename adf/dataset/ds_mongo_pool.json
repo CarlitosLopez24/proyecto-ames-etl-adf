@@ -1,0 +1,15 @@
+{
+  "name": "ds_mongo_pool",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "MongoConn",
+      "type": "LinkedServiceReference"
+    },
+    "annotations": [],
+    "type": "MongoDbAtlasCollection",
+    "schema": [],
+    "typeProperties": {
+      "collection": "pool"
+    }
+  }
+}
